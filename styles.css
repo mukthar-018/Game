@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #172554 0%, #050816 55%, #02040a 100%);
+  color: white;
+}
+
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(8, 12, 28, 0.55);
+  border: 1px solid rgba(120, 170, 255, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  z-index: 50;
+  font-size: 14px;
+}
+
+#gameArea {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(90, 140, 255, 0.14), transparent 30%),
+    radial-gradient(circle at 20% 80%, rgba(255, 82, 141, 0.10), transparent 25%),
+    linear-gradient(180deg, #091120 0%, #050816 100%);
+}
+
+#bgGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  animation: sweep 8s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes sweep {
+  from { transform: translateX(-35%); }
+  to { transform: translateX(35%); }
+}
+
+.player {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+  transform: translateZ(0);
+}
+
+.player::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.18);
+}
+
+.player::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 8px;
+  top: 18px;
+  right: -12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 0 12px rgba(255,255,255,0.5);
+}
+
+.player1 {
+  background: linear-gradient(145deg, #ff5f7a, #ff2d55);
+  filter: drop-shadow(0 0 14px rgba(255, 45, 85, 0.6));
+}
+
+.player2 {
+  background: linear-gradient(145deg, #4ade80, #16a34a);
+  filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.6));
+}
+
+.bullet {
+  position: absolute;
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.bullet.p1 {
+  background: #ff6b8a;
+  color: #ff6b8a;
+}
+
+.bullet.p2 {
+  background: #7bffb0;
+  color: #7bffb0;
+}
+
+.enemy {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffd166, #ff8c00);
+  box-shadow: 0 0 16px rgba(255, 165, 0, 0.75);
+}
+
+.enemy::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+}
+
+.explosion {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffd166 35%, rgba(255, 140, 0, 0.7) 60%, transparent 70%);
+  animation: boom 450ms ease-out forwards;
+}
+
+@keyframes boom {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(4); opacity: 0; }
+}
+
+#gameOver {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: rgba(3, 6, 16, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+#gameOver.hidden {
+  display: none;
+}

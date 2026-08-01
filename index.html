@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Two Player Shooting Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="hud">
+      <div>Player 1: <span id="p1Score">0</span></div>
+      <div>Player 2: <span id="p2Score">0</span></div>
+      <div>Press <b>WASD</b> + <b>F</b> and <b>Arrows</b> + <b>L</b></div>
+    </div>
+
+    <div id="gameArea">
+      <div id="bgGlow"></div>
+
+      <div class="player player1" id="player1"></div>
+      <div class="player player2" id="player2"></div>
+
+      <div id="enemyContainer"></div>
+      <div id="bulletContainer"></div>
+      <div id="explosionLayer"></div>
+
+      <div id="gameOver" class="hidden">
+        <h1>Game Over</h1>
+        <p id="winnerText"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
